@@ -1,0 +1,12 @@
+# Dados pessoais sensíveis (NUNCA subir CPF/RG para o GitHub!)
+docs/CARTÃO CONFIRMAÇÃO - CEDERJ.pdf
+docs/*CONFIRMA*
+docs/*_files/
+docs/*.html
+
+# Arquivos temporários
+redacoes/caderno_redacao_print.html
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

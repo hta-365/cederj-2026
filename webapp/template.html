@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Provão Interativo CEDERJ 2027.1 — Tablet & Cartão-Resposta</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #d8e0ea;
+    --text: #1a202c;
+    --text-muted: #52606d;
+    --primary: #1d4ed8;
+    --primary-soft: #dbeafe;
+    --accent: #0f766e;
+    --lesson-bg: #f0f7ff;
+    --lesson-border: #93c5fd;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --font-size: 17px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="paper"] {
+    --bg: #f5efe6;
+    --surface: #fffdf8;
+    --surface-2: #faf4ea;
+    --border: #dfd3c3;
+    --text: #221c15;
+    --text-muted: #5f5346;
+    --primary: #1e40af;
+    --primary-soft: #e0ebff;
+    --lesson-bg: #f2f6fb;
+    --lesson-border: #94b8e2;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #162032;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-soft: #1e3a5f;
+    --lesson-bg: #17253d;
+    --lesson-border: #3b82f6;
+    --ok: #4ade80;
+    --ok-bg: #14532d;
+    --err: #f87171;
+    --err-bg: #450a0a;
+    --warn: #fbbf24;
+    --warn-bg: #451a03;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: var(--font-size);
+    line-height: 1.62;
+    letter-spacing: 0.01em;
+    padding-bottom: 90px;
+  }
+
+  /* Top sticky header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .topbar-row1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand small {
+    font-weight: 600;
+    font-size: 0.72rem;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 2px 7px;
+    border-radius: 12px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.08s, background 0.15s;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-ok {
+    background: var(--ok);
+    color: #fff;
+    border-color: var(--ok);
+  }
+  .btn-sm { padding: 5px 9px; font-size: 0.78rem; border-radius: 8px; }
+  .btn-ghost { background: transparent; }
+
+  /* Subject Tabs */
+  .subject-bar {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 6px 14px 9px 14px;
+    scrollbar-width: thin;
+  }
+  .subj-tab {
+    flex-shrink: 0;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .subj-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+  }
+  .subj-tab .tab-cnt {
+    font-size: 0.72rem;
+    background: rgba(0,0,0,0.08);
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+  .subj-tab.active .tab-cnt { background: rgba(255,255,255,0.22); }
+  .subj-tab .tab-peso {
+    font-size: 0.68rem;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 1px 5px;
+    border-radius: 6px;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+
+  .subject-banner {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .banner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .banner-title {
+    margin: 0;
+    font-size: 1.35rem;
+    color: var(--primary);
+  }
+  .banner-badge {
+    display: inline-block;
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-top: 4px;
+  }
+  .banner-note {
+    margin: 8px 0 10px 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .progress-wrap {
+    height: 10px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .banner-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  /* Topic chips */
+  .topic-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .topic-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Topic Section & Dynamic Lesson */
+  .topic-section { margin-bottom: 28px; }
+  .topic-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-card {
+    background: var(--lesson-bg);
+    border: 2px solid var(--lesson-border);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .lesson-toggle {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    padding: 12px 16px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+  }
+  .lesson-body {
+    padding: 2px 18px 16px 18px;
+    border-top: 1px solid var(--lesson-border);
+    font-size: 0.95rem;
+  }
+  .lesson-body.collapsed { display: none; }
+  .lesson-body h3 { color: var(--primary); margin: 14px 0 6px 0; font-size: 1.02rem; }
+  .lesson-body h4 { color: var(--text); margin: 10px 0 4px 0; }
+  .lesson-body p { margin: 6px 0; }
+  .lesson-body ul, .lesson-body ol { margin: 6px 0 8px 20px; padding: 0; }
+  .lesson-body li { margin-bottom: 4px; }
+  .lesson-body blockquote {
+    border-left: 4px solid var(--primary);
+    background: var(--surface);
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Tables & Code */
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--surface);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: left;
+  }
+  th { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+  code {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.88em;
+    font-family: Consolas, monospace;
+  }
+  .code-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.82rem;
+    font-family: Consolas, monospace;
+    line-height: 1.4;
+  }
+
+  /* Native Offline Math Styling */
+  .math-inline {
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-size: 1.04em;
+    white-space: nowrap;
+  }
+  .math-block {
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-size: 1.12em;
+    text-align: center;
+    padding: 10px 12px;
+    margin: 10px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+  }
+  .m-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.9em;
+    line-height: 1.15;
+  }
+  .m-num { border-bottom: 1.3px solid currentColor; padding: 0 3px 1px 3px; }
+  .m-den { padding: 1px 3px 0 3px; }
+  .m-sqrt { border-top: 1.3px solid currentColor; padding: 0 2px; margin-left: 1px; }
+  .m-vec { position: relative; display: inline-block; }
+  .m-vec::before { content: "→"; position: absolute; top: -0.62em; left: 0; right: 0; text-align: center; font-size: 0.65em; }
+  .m-text { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.88em; }
+  .q-underline { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
+
+  /* Question Card */
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-card.is-correct { border-color: var(--ok); }
+  .q-card.is-wrong { border-color: var(--err); }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-num-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+  .q-exam-tag {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .q-title { font-weight: 700; font-size: 0.88rem; color: var(--text-muted); }
+  .q-stem { margin-bottom: 12px; }
+  .q-stem p { margin: 6px 0; }
+  .q-stem ul, .q-stem ol { margin: 6px 0 8px 20px; }
+
+  /* Options */
+  .options-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-row {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .opt-btn {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    text-align: left;
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    color: var(--text);
+    font-size: 0.96rem;
+    line-height: 1.48;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-bubble {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.86rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+    background: var(--surface);
+  }
+  .opt-row.selected .opt-btn {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-row.selected .opt-bubble {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .opt-row.struck .opt-btn {
+    opacity: 0.48;
+    text-decoration: line-through;
+  }
+  .opt-row.rev-correct .opt-btn {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+  }
+  .opt-row.rev-correct .opt-bubble {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+  .opt-row.rev-wrong .opt-btn {
+    border-color: var(--err);
+    background: var(--err-bg);
+  }
+  .opt-row.rev-wrong .opt-bubble {
+    background: var(--err);
+    border-color: var(--err);
+    color: #fff;
+  }
+  .strike-btn {
+    width: 42px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .opt-row.struck .strike-btn {
+    background: var(--err-bg);
+    color: var(--err);
+    border-color: var(--err);
+  }
+
+  /* Question Footer Actions */
+  .q-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .flag-btn.flagged {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+  .scratch-btn.has-ink {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  /* Scratchpad Canvas (Tablet Finger / Stylus!) */
+  .scratch-wrap {
+    margin-top: 12px;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    display: none;
+  }
+  .scratch-wrap.open { display: block; }
+  .scratch-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 10px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .scratch-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ink-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2.5px solid transparent;
+    cursor: pointer;
+  }
+  .ink-dot.active { border-color: #f59e0b; transform: scale(1.12); }
+  .scratch-canvas {
+    display: block;
+    width: 100%;
+    height: 260px;
+    touch-action: none;
+    cursor: crosshair;
+    background-color: #fffef9;
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,0.18) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Explanation Box */
+  .exp-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    display: none;
+    font-size: 0.93rem;
+  }
+  .exp-box.open { display: block; }
+  .exp-box ul { margin: 6px 0 4px 18px; padding: 0; }
+  .exp-box li { margin-bottom: 4px; }
+  .exp-status {
+    font-weight: 800;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .exp-status.ok { background: var(--ok-bg); color: var(--ok); }
+  .exp-status.err { background: var(--err-bg); color: var(--err); }
+  .exp-status.info { background: var(--warn-bg); color: var(--warn); }
+
+  /* Cartão-Resposta Modal / Drawer */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    z-index: 300;
+    display: none;
+    justify-content: flex-end;
+  }
+  .modal-backdrop.open { display: flex; }
+  .drawer {
+    width: min(560px, 96vw);
+    height: 100%;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -6px 0 24px rgba(0,0,0,0.2);
+  }
+  .drawer-head {
+    padding: 14px 16px;
+    border-bottom: 1.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .drawer-head h2 { margin: 0; font-size: 1.1rem; color: var(--primary); }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px;
+  }
+  .score-panel {
+    background: var(--lesson-bg);
+    border: 1.5px solid var(--lesson-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .score-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+  }
+  .score-tile strong { display: block; font-size: 1.25rem; color: var(--primary); }
+  .score-tile span { font-size: 0.74rem; color: var(--text-muted); }
+
+  .omr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 7px;
+  }
+  .omr-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 9px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+  .omr-row.omr-ok { border-color: var(--ok); background: var(--ok-bg); }
+  .omr-row.omr-err { border-color: var(--err); background: var(--err-bg); }
+  .omr-qlink {
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 4px;
+    text-align: left;
+  }
+  .omr-bubbles { display: flex; gap: 5px; }
+  .omr-b {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.8px solid var(--text-muted);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.76rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .omr-b.filled { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .omr-b.true-ans { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); }
+  .omr-b.wrong-ans { background: var(--err); border-color: var(--err); color: #fff; }
+
+  .drawer-foot {
+    padding: 12px 16px;
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--surface);
+  }
+
+  /* Redação tab card */
+  .redacao-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .redacao-box h2 { color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  .redacao-box h3 { color: var(--primary); margin-top: 16px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    z-index: 500;
+    display: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .toast.show { display: block; }
+
+  /* Print-ready Report Overlay (Cartão-Resposta & Gabarito Explicado em PDF) */
+  .report-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 400;
+    display: none;
+    flex-direction: column;
+  }
+  .report-overlay.open { display: flex; }
+  .report-bar {
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .report-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .report-paper {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    color: #111827;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .rep-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 10px 0 16px 0; }
+  .rep-table th, .rep-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+  .rep-table th { background: #e2e8f0; color: #1e3a5f; }
+  .rep-item {
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    font-size: 0.9rem;
+  }
+  .rep-item.rep-ok { border-left-color: #15803d; }
+  .rep-item.rep-err { border-left-color: #b91c1c; background: #fffafa; }
+  .rep-item ul { margin: 5px 0 0 18px; padding: 0; }
+  .rep-item li { margin-bottom: 3px; }
+
+  @media print {
+    body.printing-report > *:not(.report-overlay) { display: none !important; }
+    body.printing-report .report-overlay { position: static !important; display: block !important; background: #fff !important; }
+    body.printing-report .report-bar { display: none !important; }
+    body.printing-report .report-scroll { overflow: visible !important; padding: 0 !important; }
+    body.printing-report .report-paper { border: none !important; max-width: 100% !important; padding: 0 !important; }
+  }
+
+  @media (max-width: 600px) {
+    .topbar-row1 { padding: 7px 10px; }
+    .container { padding: 12px 10px; }
+    .q-card { padding: 13px 12px; }
+    .opt-btn { padding: 10px 10px; font-size: 0.92rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row1">
+    <div class="brand">
+      🎓 Provão CEDERJ 2027.1 <small>TSC • 180 Questões Reais</small>
+    </div>
+    <div class="controls">
+      <button class="btn btn-sm" id="btnPomo" title="Timer Pomodoro 25 min">⏱️ 25:00</button>
+      <button class="btn btn-sm" id="btnFontMinus" title="Diminuir fonte">A-</button>
+      <button class="btn btn-sm" id="btnFontPlus" title="Aumentar fonte">A+</button>
+      <button class="btn btn-sm" id="btnTheme" title="Trocar tema (Papel / Claro / Escuro)">📜 Papel</button>
+      <button class="btn btn-primary btn-sm" id="btnOpenOMR">📋 Cartão-Resposta (<span id="omrCounter">0</span>/180)</button>
+    </div>
+  </div>
+  <nav class="subject-bar" id="subjectBar"></nav>
+</header>
+
+<main class="container" id="mainApp"></main>
+
+<!-- Cartão-Resposta Drawer -->
+<div class="modal-backdrop" id="omrModal">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2>📋 Cartão-Resposta Oficial</h2>
+      <button class="btn btn-sm" id="btnCloseOMR">✕ Fechar</button>
+    </div>
+    <div class="drawer-body">
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <button class="btn btn-sm btn-primary" id="omrScopeSubj">Matéria Atual</button>
+        <button class="btn btn-sm" id="omrScopeAll">Provão Inteiro (180q)</button>
+      </div>
+      <div class="score-panel" id="scorePanel"></div>
+      <div id="omrContent"></div>
+    </div>
+    <div class="drawer-foot">
+      <button class="btn btn-ok" style="flex:1;justify-content:center;" id="btnGradeScope">🎯 Corrigir e Ver Nota</button>
+      <button class="btn btn-primary btn-sm" id="btnPrintOMR">📄 Cartão em PDF</button>
+      <button class="btn btn-sm" id="btnFullExpl">📘 Gabarito Explicado</button>
+      <button class="btn btn-sm" id="btnExportJSON" title="Salvar arquivo com suas respostas">💾 Salvar (.json)</button>
+      <button class="btn btn-sm" id="btnImportJSON" title="Carregar respostas salvas">📂 Carregar</button>
+      <input type="file" id="fileImportJSON" accept=".json" style="display:none;">
+      <button class="btn btn-sm" id="btnResetSubj">🗑️ Limpar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Relatório Imprimível (Cartão-Resposta PDF & Gabarito Explicado Completo) -->
+<div class="report-overlay" id="reportOverlay">
+  <div class="report-bar">
+    <strong id="reportTitle" style="color:var(--primary);font-size:1rem;">📄 Relatório</strong>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn btn-sm" id="btnFilterOnlyWrong" style="display:none;">❌ Só as que errei</button>
+      <button class="btn btn-primary btn-sm" id="btnTriggerPDF">🖨️ Salvar em PDF</button>
+      <button class="btn btn-sm" id="btnCloseReport">✕ Voltar para a Prova</button>
+    </div>
+  </div>
+  <div class="report-scroll">
+    <div class="report-paper" id="reportPaper"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = __PROVAO_DATA_JSON__;
+
+const STORAGE_KEY = 'cederj_provao_2027_v1';
+let state = {
+  activeTab: 'mat',
+  answers: {},      // uid -> 'A'|'B'|'C'|'D'
+  struck: {},       // uid -> {A:true,...}
+  revealed: {},     // uid -> true
+  flagged: {},      // uid -> true
+  sketches: {},     // uid -> dataURL
+  theme: 'paper',
+  fontSize: 17
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  state = { ...state, ...saved };
+} catch(e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// Theme & Font
+const THEMES = [
+  { id: 'paper', label: '📜 Papel' },
+  { id: 'light', label: '☀️ Claro' },
+  { id: 'dark',  label: '🌙 Escuro' }
+];
+function applyPrefs() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  const t = THEMES.find(x => x.id === state.theme) || THEMES[0];
+  document.getElementById('btnTheme').textContent = t.label;
+}
+document.getElementById('btnTheme').onclick = () => {
+  const idx = THEMES.findIndex(x => x.id === state.theme);
+  state.theme = THEMES[(idx + 1) % THEMES.length].id;
+  applyPrefs(); saveState();
+};
+document.getElementById('btnFontPlus').onclick = () => {
+  state.fontSize = Math.min(24, state.fontSize + 1);
+  applyPrefs(); saveState();
+};
+document.getElementById('btnFontMinus').onclick = () => {
+  state.fontSize = Math.max(14, state.fontSize - 1);
+  applyPrefs(); saveState();
+};
+
+// Pomodoro 25 min
+let pomoSec = 25 * 60, pomoRunning = false, pomoInt = null;
+function renderPomo() {
+  const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
+  const s = String(pomoSec % 60).padStart(2, '0');
+  document.getElementById('btnPomo').textContent = (pomoRunning ? '⏸️ ' : '⏱️ ') + `${m}:${s}`;
+}
+document.getElementById('btnPomo').onclick = () => {
+  if (pomoRunning) {
+    clearInterval(pomoInt); pomoRunning = false;
+  } else {
+    if (pomoSec <= 0) pomoSec = 25 * 60;
+    pomoRunning = true;
+    pomoInt = setInterval(() => {
+      pomoSec--;
+      if (pomoSec <= 0) {
+        clearInterval(pomoInt); pomoRunning = false; pomoSec = 0;
+        showToast('☕ Fim do bloco de 25 min! Faça 5 min de pausa e beba água!');
+      }
+      renderPomo();
+    }, 1000);
+  }
+  renderPomo();
+};
+
+// Helpers
+function getAllQuestions() {
+  return DATA.subjects.flatMap(s => s.topics.flatMap(t => t.questions.map(q => ({ ...q, subject: s }))));
+}
+function getSubject(id) { return DATA.subjects.find(s => s.id === id); }
+function updateGlobalCounter() {
+  const totalAns = Object.keys(state.answers).length;
+  document.getElementById('omrCounter').textContent = totalAns;
+}
+
+// Render Subject Bar
+function renderSubjectBar() {
+  const bar = document.getElementById('subjectBar');
+  let html = '';
+  for (const s of DATA.subjects) {
+    const qs = s.topics.flatMap(t => t.questions);
+    const done = qs.filter(q => state.answers[q.uid]).length;
+    const pesoTag = s.peso > 1 ? `<span class="tab-peso">×2,5</span>` : '';
+    html += `<button class="subj-tab ${state.activeTab === s.id ? 'active' : ''}" data-tab="${s.id}">
+      ${s.icon} ${s.name} ${pesoTag} <span class="tab-cnt">${done}/${qs.length}</span>
+    </button>`;
+  }
+  html += `<button class="subj-tab ${state.activeTab === 'redacao' ? 'active' : ''}" data-tab="redacao">
+    ✍️ Guia Redação <span class="tab-peso">37 pts</span>
+  </button>`;
+  bar.innerHTML = html;
+  bar.querySelectorAll('.subj-tab').forEach(b => {
+    b.onclick = () => {
+      state.activeTab = b.dataset.tab;
+      saveState();
+      renderSubjectBar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
+}
+
+// Canvas Scratchpad Engine (Apple Pencil / S-Pen / Touch / Mouse)
+const canvasHistory = {};
+function initCanvas(uid, wrapEl) {
+  const canvas = wrapEl.querySelector('canvas');
+  if (canvas.dataset.inited) return;
+  canvas.dataset.inited = '1';
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+  canvas.height = Math.floor(260 * dpr);
+  ctx.scale(dpr, dpr);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  let penColor = '#1e293b';
+  let penSize = 2.4;
+  let erasing = false;
+  let drawing = false;
+  let lastPt = null;
+  canvasHistory[uid] = [];
+
+  function restoreFromDataUrl(url) {
+    if (!url) return;
+    const img = new Image();
+    img.onload = () => {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    };
+    img.src = url;
+  }
+  if (state.sketches[uid]) restoreFromDataUrl(state.sketches[uid]);
+
+  function getPt(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    canvasHistory[uid].push(canvas.toDataURL('image/png'));
+    if (canvasHistory[uid].length > 15) canvasHistory[uid].shift();
+    drawing = true;
+    lastPt = getPt(e);
+    ctx.beginPath();
+    ctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = penColor;
+    ctx.lineWidth = erasing ? 18 : penSize;
+    ctx.moveTo(lastPt.x, lastPt.y);
+    ctx.lineTo(lastPt.x + 0.1, lastPt.y + 0.1);
+    ctx.stroke();
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    e.preventDefault();
+    const pt = getPt(e);
+    ctx.beginPath();
+    ctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = penColor;
+    ctx.lineWidth = erasing ? 18 : penSize;
+    ctx.moveTo(lastPt.x, lastPt.y);
+    ctx.lineTo(pt.x, pt.y);
+    ctx.stroke();
+    lastPt = pt;
+  });
+
+  function endDraw() {
+    if (!drawing) return;
+    drawing = false;
+    ctx.globalCompositeOperation = 'source-over';
+    state.sketches[uid] = canvas.toDataURL('image/png');
+    saveState();
+    const sbtn = document.querySelector(`.scratch-btn[data-uid="${uid}"]`);
+    if (sbtn) { sbtn.classList.add('has-ink'); sbtn.textContent = '✏️ Rascunho (salvo)'; }
+  }
+  canvas.addEventListener('pointerup', endDraw);
+  canvas.addEventListener('pointercancel', endDraw);
+
+  wrapEl.querySelectorAll('.ink-dot').forEach(dot => {
+    dot.onclick = () => {
+      erasing = false;
+      penColor = dot.dataset.color;
+      wrapEl.querySelectorAll('.ink-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      wrapEl.querySelector('.btn-eraser').classList.remove('btn-primary');
+    };
+  });
+  wrapEl.querySelector('.btn-eraser').onclick = (e) => {
+    erasing = !erasing;
+    e.currentTarget.classList.toggle('btn-primary', erasing);
+  };
+  wrapEl.querySelector('.btn-undo').onclick = () => {
+    const prev = canvasHistory[uid].pop();
+    if (prev) {
+      restoreFromDataUrl(prev);
+      state.sketches[uid] = prev;
+      saveState();
+    }
+  };
+  wrapEl.querySelector('.btn-clear').onclick = () => {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    delete state.sketches[uid];
+    saveState();
+    const sbtn = document.querySelector(`.scratch-btn[data-uid="${uid}"]`);
+    if (sbtn) { sbtn.classList.remove('has-ink'); sbtn.textContent = '✏️ Rascunho'; }
+  };
+}
+
+// Render Main Content
+function renderMain() {
+  const main = document.getElementById('mainApp');
+  updateGlobalCounter();
+
+  if (state.activeTab === 'redacao') {
+    main.innerHTML = `
+      <div class="subject-banner">
+        <div class="banner-top">
+          <div>
+            <h1 class="banner-title">✍️ Guia de Redação CEDERJ (20 a 25 Linhas)</h1>
+            <span class="banner-badge">37,0 PONTOS NA NOTA FINAL • IMPRIMA O PDF PARA TREINAR NO PAPEL!</span>
+          </div>
+        </div>
+        <p class="banner-note">
+          📄 Seu caderno pronto para imprimir (com 4 folhas pautadas oficiais de 01 a 25 linhas) está salvo em <code>redacoes/Caderno_Redacao_CEDERJ_Imprimir.pdf</code>. Use o guia abaixo no tablet como cola de estudo!
+        </p>
+      </div>
+      <div class="redacao-box">${DATA.redacaoHtml}</div>
+    `;
+    return;
+  }
+
+  const s = getSubject(state.activeTab);
+  const allQs = s.topics.flatMap(t => t.questions);
+  const answered = allQs.filter(q => state.answers[q.uid]).length;
+  const pct = Math.round((answered / allQs.length) * 100);
+
+  let html = `
+    <div class="subject-banner">
+      <div class="banner-top">
+        <div>
+          <h1 class="banner-title">${s.icon} ${s.name} — Provão Temático (${allQs.length} Questões Reais)</h1>
+          <span class="banner-badge">${s.badge}</span>
+        </div>
+        <div style="font-weight:800;color:var(--primary);font-size:0.95rem;">
+          Respondidas: ${answered}/${allQs.length} (${pct}%)
+        </div>
+      </div>
+      <p class="banner-note">${s.introNote}</p>
+      <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="banner-actions">
+        <button class="btn btn-sm" id="btnToggleLessons">🎓 Recolher/Abrir Todas as Aulas</button>
+        <button class="btn btn-primary btn-sm" id="btnBannerOMR">📋 Ver Cartão-Resposta</button>
+        <button class="btn btn-ok btn-sm" id="btnBannerGrade">🎯 Corrigir ${s.name}</button>
+      </div>
+    </div>
+    <div class="topic-nav">
+      ${s.topics.map((t, idx) => `<a class="topic-chip" href="#topic-${s.id}-${idx}">Tema ${idx+1} (${t.questions.length}q)</a>`).join('')}
+    </div>
+  `;
+
+  s.topics.forEach((t, tIdx) => {
+    html += `
+      <section class="topic-section" id="topic-${s.id}-${tIdx}">
+        <div class="topic-header">
+          <span>🧩 ${t.title}</span>
+          <span style="font-size:0.78rem;opacity:0.9;">${t.questions.length} questões</span>
+        </div>
+        <div class="lesson-card">
+          <button class="lesson-toggle" data-lesson="l-${s.id}-${tIdx}">
+            <span>🎓 AULA DINÂMICA DO TEMA (Leia antes de responder!)</span>
+            <span class="lt-arrow">▾ Esconder</span>
+          </button>
+          <div class="lesson-body" id="l-${s.id}-${tIdx}">
+            ${t.lessonHtml}
+          </div>
+        </div>
+    `;
+
+    t.questions.forEach(q => {
+      const chosen = state.answers[q.uid];
+      const isRev = !!state.revealed[q.uid];
+      const isFlag = !!state.flagged[q.uid];
+      const hasInk = !!state.sketches[q.uid];
+      const struckMap = state.struck[q.uid] || {};
+
+      let cardCls = 'q-card';
+      if (isRev && !q.annulled && chosen) {
+        cardCls += (chosen === q.correct) ? ' is-correct' : ' is-wrong';
+      }
+
+      let optsHtml = q.options.map(opt => {
+        let rCls = 'opt-row';
+        if (chosen === opt.letter) rCls += ' selected';
+        if (struckMap[opt.letter]) rCls += ' struck';
+        if (isRev && !q.annulled) {
+          if (opt.letter === q.correct) rCls += ' rev-correct';
+          else if (chosen === opt.letter && chosen !== q.correct) rCls += ' rev-wrong';
+        }
+        return `
+          <div class="${rCls}" data-uid="${q.uid}" data-letter="${opt.letter}">
+            <button class="opt-btn" type="button">
+              <span class="opt-bubble">${opt.letter}</span>
+              <span>${opt.html}</span>
+            </button>
+            <button class="strike-btn" type="button" title="Riscar/eliminar alternativa">✂️</button>
+          </div>
+        `;
+      }).join('');
+
+      let statusBanner = '';
+      if (isRev) {
+        if (q.annulled) {
+          statusBanner = `<div class="exp-status info">⚠️ Questão oficialmente ANULADA pela banca (ponto atribuído a todos).</div>`;
+        } else if (chosen === q.correct) {
+          statusBanner = `<div class="exp-status ok">✅ Você ACERTOU! Gabarito oficial: (${q.correct})</div>`;
+        } else if (chosen) {
+          statusBanner = `<div class="exp-status err">❌ Você marcou (${chosen}) — Gabarito oficial: (${q.correct})</div>`;
+        } else {
+          statusBanner = `<div class="exp-status info">📌 Não marcada — Gabarito oficial: (${q.correct})</div>`;
+        }
+      }
+
+      html += `
+        <article class="${cardCls}" id="q-${q.uid}">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="q-num-badge">Q${String(q.num).padStart(2,'0')}</span>
+              ${q.examTag ? `<span class="q-exam-tag">${q.examTag}</span>` : ''}
+              ${q.title ? `<span class="q-title">${q.title}</span>` : ''}
+            </div>
+            <button class="btn btn-sm flag-btn ${isFlag ? 'flagged' : ''}" data-uid="${q.uid}">
+              ${isFlag ? '🚩 Marcada' : '🏳️ Revisar'}
+            </button>
+          </div>
+          <div class="q-stem">${q.stemHtml}</div>
+          <div class="options-list">${optsHtml}</div>
+          <div class="q-actions">
+            <button class="btn btn-sm scratch-btn ${hasInk ? 'has-ink' : ''}" data-uid="${q.uid}">
+              ${hasInk ? '✏️ Rascunho (salvo)' : '✏️ Rascunho'}
+            </button>
+            <button class="btn btn-sm reveal-btn" data-uid="${q.uid}">
+              ${isRev ? '🙈 Ocultar Correção' : '✅ Ver Correção (🔵/🔴)'}
+            </button>
+          </div>
+          <div class="scratch-wrap" id="sc-${q.uid}">
+            <div class="scratch-bar">
+              <div class="scratch-tools">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">Rabisco (dedo/caneta):</span>
+                <button class="ink-dot active" data-color="#1e293b" style="background:#1e293b" title="Preto"></button>
+                <button class="ink-dot" data-color="#1d4ed8" style="background:#1d4ed8" title="Azul"></button>
+                <button class="ink-dot" data-color="#dc2626" style="background:#dc2626" title="Vermelho"></button>
+                <button class="btn btn-sm btn-eraser">🧽 Borracha</button>
+              </div>
+              <div class="scratch-tools">
+                <button class="btn btn-sm btn-undo">↩️ Desfazer</button>
+                <button class="btn btn-sm btn-clear">🗑️ Limpar</button>
+              </div>
+            </div>
+            <canvas class="scratch-canvas"></canvas>
+          </div>
+          <div class="exp-box ${isRev ? 'open' : ''}" id="exp-${q.uid}">
+            ${statusBanner}
+            ${q.explanationHtml}
+          </div>
+        </article>
+      `;
+    });
+
+    html += `</section>`;
+  });
+
+  main.innerHTML = html;
+
+  // Bind Lesson toggles
+  main.querySelectorAll('.lesson-toggle').forEach(btn => {
+    btn.onclick = () => {
+      const body = document.getElementById(btn.dataset.lesson);
+      const hidden = body.classList.toggle('collapsed');
+      btn.querySelector('.lt-arrow').textContent = hidden ? '▸ Abrir Aula' : '▾ Esconder';
+    };
+  });
+
+  let lessonsCollapsed = false;
+  document.getElementById('btnToggleLessons').onclick = () => {
+    lessonsCollapsed = !lessonsCollapsed;
+    main.querySelectorAll('.lesson-body').forEach(b => b.classList.toggle('collapsed', lessonsCollapsed));
+    main.querySelectorAll('.lt-arrow').forEach(a => a.textContent = lessonsCollapsed ? '▸ Abrir Aula' : '▾ Esconder');
+  };
+  document.getElementById('btnBannerOMR').onclick = () => openOMR('subj');
+  document.getElementById('btnBannerGrade').onclick = () => { gradeSubject(s.id); openOMR('subj'); };
+
+  // Bind Option clicks & Strike
+  main.querySelectorAll('.opt-row').forEach(row => {
+    const uid = row.dataset.uid;
+    const letter = row.dataset.letter;
+    row.querySelector('.opt-btn').onclick = () => {
+      if (state.answers[uid] === letter) delete state.answers[uid];
+      else state.answers[uid] = letter;
+      saveState();
+      updateQuestionDOM(uid);
+      renderSubjectBar();
+      updateGlobalCounter();
+    };
+    row.querySelector('.strike-btn').onclick = () => {
+      state.struck[uid] = state.struck[uid] || {};
+      state.struck[uid][letter] = !state.struck[uid][letter];
+      saveState();
+      row.classList.toggle('struck', !!state.struck[uid][letter]);
+    };
+  });
+
+  // Bind Flag
+  main.querySelectorAll('.flag-btn').forEach(btn => {
+    btn.onclick = () => {
+      const uid = btn.dataset.uid;
+      state.flagged[uid] = !state.flagged[uid];
+      saveState();
+      btn.classList.toggle('flagged', !!state.flagged[uid]);
+      btn.textContent = state.flagged[uid] ? '🚩 Marcada' : '🏳️ Revisar';
+    };
+  });
+
+  // Bind Scratchpad
+  main.querySelectorAll('.scratch-btn').forEach(btn => {
+    btn.onclick = () => {
+      const uid = btn.dataset.uid;
+      const wrap = document.getElementById('sc-' + uid);
+      const isOpen = wrap.classList.toggle('open');
+      if (isOpen) initCanvas(uid, wrap);
+    };
+  });
+
+  // Bind Reveal single question
+  main.querySelectorAll('.reveal-btn').forEach(btn => {
+    btn.onclick = () => {
+      const uid = btn.dataset.uid;
+      state.revealed[uid] = !state.revealed[uid];
+      saveState();
+      updateQuestionDOM(uid);
+    };
+  });
+}
+
+function findQuestion(uid) {
+  for (const s of DATA.subjects) {
+    for (const t of s.topics) {
+      for (const q of t.questions) {
+        if (q.uid === uid) return q;
+      }
+    }
+  }
+  return null;
+}
+
+function updateQuestionDOM(uid) {
+  const q = findQuestion(uid);
+  const card = document.getElementById('q-' + uid);
+  if (!q || !card) return;
+  const chosen = state.answers[uid];
+  const isRev = !!state.revealed[uid];
+
+  card.classList.remove('is-correct', 'is-wrong');
+  if (isRev && !q.annulled && chosen) {
+    card.classList.add(chosen === q.correct ? 'is-correct' : 'is-wrong');
+  }
+
+  card.querySelectorAll('.opt-row').forEach(row => {
+    const l = row.dataset.letter;
+    row.classList.toggle('selected', chosen === l);
+    row.classList.remove('rev-correct', 'rev-wrong');
+    if (isRev && !q.annulled) {
+      if (l === q.correct) row.classList.add('rev-correct');
+      else if (chosen === l && chosen !== q.correct) row.classList.add('rev-wrong');
+    }
+  });
+
+  const rbtn = card.querySelector('.reveal-btn');
+  rbtn.textContent = isRev ? '🙈 Ocultar Correção' : '✅ Ver Correção (🔵/🔴)';
+
+  const exp = document.getElementById('exp-' + uid);
+  exp.classList.toggle('open', isRev);
+  let statusBanner = '';
+  if (isRev) {
+    if (q.annulled) statusBanner = `<div class="exp-status info">⚠️ Questão oficialmente ANULADA pela banca (ponto atribuído a todos).</div>`;
+    else if (chosen === q.correct) statusBanner = `<div class="exp-status ok">✅ Você ACERTOU! Gabarito oficial: (${q.correct})</div>`;
+    else if (chosen) statusBanner = `<div class="exp-status err">❌ Você marcou (${chosen}) — Gabarito oficial: (${q.correct})</div>`;
+    else statusBanner = `<div class="exp-status info">📌 Não marcada — Gabarito oficial: (${q.correct})</div>`;
+  }
+  exp.innerHTML = statusBanner + q.explanationHtml;
+}
+
+// Cartão-Resposta (OMR) Logic
+let omrScope = 'subj';
+function openOMR(scope) {
+  if (scope) omrScope = scope;
+  if (state.activeTab === 'redacao') omrScope = 'all';
+  document.getElementById('omrModal').classList.add('open');
+  renderOMR();
+}
+function closeOMR() {
+  document.getElementById('omrModal').classList.remove('open');
+}
+document.getElementById('btnOpenOMR').onclick = () => openOMR(state.activeTab === 'redacao' ? 'all' : 'subj');
+document.getElementById('btnCloseOMR').onclick = closeOMR;
+document.getElementById('omrModal').onclick = e => { if (e.target.id === 'omrModal') closeOMR(); };
+document.getElementById('omrScopeSubj').onclick = () => { if (state.activeTab === 'redacao') { showToast('Selecione uma matéria para ver só ela!'); return; } omrScope = 'subj'; renderOMR(); };
+document.getElementById('omrScopeAll').onclick = () => { omrScope = 'all'; renderOMR(); };
+
+function gradeSubject(subjId) {
+  const s = getSubject(subjId);
+  if (!s) return;
+  s.topics.flatMap(t => t.questions).forEach(q => { state.revealed[q.uid] = true; });
+  saveState();
+  renderMain();
+  showToast(`🎯 ${s.name} corrigida! Veja sua pontuação no Cartão-Resposta.`);
+}
+
+function gradeAll() {
+  getAllQuestions().forEach(q => { state.revealed[q.uid] = true; });
+  saveState();
+  renderMain();
+  showToast('🎯 Provão inteiro corrigido!');
+}
+
+document.getElementById('btnGradeScope').onclick = () => {
+  if (omrScope === 'subj' && state.activeTab !== 'redacao') gradeSubject(state.activeTab);
+  else gradeAll();
+  renderOMR();
+};
+
+document.getElementById('btnResetSubj').onclick = () => {
+  const targetName = (omrScope === 'subj' && state.activeTab !== 'redacao') ? getSubject(state.activeTab).name : 'TODO o Provão';
+  if (!confirm(`Limpar marcações e correções de ${targetName}?`)) return;
+  const list = (omrScope === 'subj' && state.activeTab !== 'redacao')
+    ? getSubject(state.activeTab).topics.flatMap(t => t.questions)
+    : getAllQuestions();
+  list.forEach(q => {
+    delete state.answers[q.uid];
+    delete state.revealed[q.uid];
+    delete state.struck[q.uid];
+    delete state.flagged[q.uid];
+  });
+  saveState();
+  renderSubjectBar();
+  renderMain();
+  renderOMR();
+  showToast(`🗑️ ${targetName} resetado!`);
+};
+
+function renderOMR() {
+  document.getElementById('omrScopeSubj').classList.toggle('btn-primary', omrScope === 'subj');
+  document.getElementById('omrScopeAll').classList.toggle('btn-primary', omrScope === 'all');
+
+  const subjectsToShow = (omrScope === 'subj' && state.activeTab !== 'redacao')
+    ? [getSubject(state.activeTab)]
+    : DATA.subjects;
+
+  let totalQ = 0, answered = 0, hits = 0, revealedCnt = 0;
+  let weightedEarned = 0, weightedMax = 0;
+
+  subjectsToShow.forEach(s => {
+    s.topics.flatMap(t => t.questions).forEach(q => {
+      totalQ++;
+      if (state.answers[q.uid]) answered++;
+      if (!q.annulled) weightedMax += s.peso;
+      if (state.revealed[q.uid]) {
+        revealedCnt++;
+        if (q.annulled || state.answers[q.uid] === q.correct) {
+          hits++;
+          if (!q.annulled) weightedEarned += s.peso;
+        }
+      }
+    });
+  });
+
+  // Scale to 1 real CEDERJ exam (45q = 63 pts) when viewing all 4 exams (180q = 252 pts)
+  const isAll = subjectsToShow.length > 1;
+  const simN1 = isAll ? (weightedEarned / 4).toFixed(1) : ((weightedEarned / Math.max(1, weightedMax)) * (subjectsToShow[0].peso * 6)).toFixed(1);
+  const simMax = isAll ? '63,0' : (subjectsToShow[0].peso * 6).toFixed(1).replace('.', ',');
+
+  document.getElementById('scorePanel').innerHTML = `
+    <div style="font-weight:800;color:var(--primary);">
+      ${isAll ? '📊 Simulação Geral (Média Equivalente a 1 Prova CEDERJ — Máx. 63 pts)' : `📊 ${subjectsToShow[0].icon} ${subjectsToShow[0].name} (${subjectsToShow[0].badge})`}
+    </div>
+    <div class="score-grid">
+      <div class="score-tile"><strong>${answered}/${totalQ}</strong><span>Marcadas</span></div>
+      <div class="score-tile"><strong style="color:var(--ok)">${revealedCnt ? hits : '—'}</strong><span>Acertos</span></div>
+      <div class="score-tile"><strong>${revealedCnt ? simN1.replace('.', ',') : '—'} / ${simMax}</strong><span>Nota Equivalente</span></div>
+    </div>
+    ${(revealedCnt > 0 && isAll) ? `<div style="margin-top:8px;font-size:0.8rem;color:var(--text-muted);">💡 Meta segura na objetiva (N1): <strong>acima de 31,0 pts</strong> (e não zerar Português, Matemática nem Física!).</div>` : ''}
+  `;
+
+  let omrHtml = '';
+  subjectsToShow.forEach(s => {
+    const qs = s.topics.flatMap(t => t.questions);
+    omrHtml += `<h4 style="margin:12px 0 6px 0;color:var(--primary);">${s.icon} ${s.name} (${qs.length}q)</h4><div class="omr-grid">`;
+    qs.forEach(q => {
+      const ch = state.answers[q.uid];
+      const rev = !!state.revealed[q.uid];
+      let rowCls = 'omr-row';
+      if (rev && !q.annulled && ch) rowCls += (ch === q.correct) ? ' omr-ok' : ' omr-err';
+      const flagMark = state.flagged[q.uid] ? '🚩' : '';
+      const bubbles = ['A','B','C','D'].map(l => {
+        let bCls = 'omr-b';
+        if (ch === l) bCls += ' filled';
+        if (rev && !q.annulled) {
+          if (l === q.correct) bCls += ' true-ans';
+          else if (ch === l && ch !== q.correct) bCls += ' wrong-ans';
+        }
+        return `<button class="${bCls}" data-omr-uid="${q.uid}" data-omr-l="${l}">${l}</button>`;
+      }).join('');
+      omrHtml += `
+        <div class="${rowCls}">
+          <button class="omr-qlink" data-jump-subj="${s.id}" data-jump-uid="${q.uid}">Q${String(q.num).padStart(2,'0')} ${flagMark}</button>
+          <div class="omr-bubbles">${bubbles}</div>
+        </div>
+      `;
+    });
+    omrHtml += `</div>`;
+  });
+
+  const contentEl = document.getElementById('omrContent');
+  contentEl.innerHTML = omrHtml;
+
+  contentEl.querySelectorAll('.omr-b').forEach(b => {
+    b.onclick = () => {
+      const uid = b.dataset.omrUid;
+      const l = b.dataset.omrL;
+      if (state.answers[uid] === l) delete state.answers[uid];
+      else state.answers[uid] = l;
+      saveState();
+      updateQuestionDOM(uid);
+      renderSubjectBar();
+      updateGlobalCounter();
+      renderOMR();
+    };
+  });
+
+  contentEl.querySelectorAll('.omr-qlink').forEach(btn => {
+    btn.onclick = () => {
+      const targetSubj = btn.dataset.jumpSubj;
+      const targetUid = btn.dataset.jumpUid;
+      closeOMR();
+      if (state.activeTab !== targetSubj) {
+        state.activeTab = targetSubj;
+        saveState();
+        renderSubjectBar();
+        renderMain();
+      }
+      setTimeout(() => {
+        const el = document.getElementById('q-' + targetUid);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    };
+  });
+}
+
+// Relatório Cartão-Resposta em PDF + Gabarito Explicado Completo
+let reportMode = 'omr'; // 'omr' | 'explained'
+let filterOnlyWrong = false;
+
+function getScopeSubjects() {
+  return (omrScope === 'subj' && state.activeTab !== 'redacao')
+    ? [getSubject(state.activeTab)]
+    : DATA.subjects;
+}
+
+function renderReport() {
+  const subs = getScopeSubjects();
+  const paper = document.getElementById('reportPaper');
+  const nowStr = new Date().toLocaleString('pt-BR');
+  const filterBtn = document.getElementById('btnFilterOnlyWrong');
+
+  if (reportMode === 'omr') {
+    document.getElementById('reportTitle').textContent = '📄 Cartão-Resposta — Pronto para Salvar em PDF';
+    filterBtn.style.display = 'none';
+
+    let summaryRows = '';
+    let totalEarned = 0, totalMax = 0, totalAns = 0, totalHits = 0, totalQs = 0;
+    let gridHtml = '';
+
+    subs.forEach(s => {
+      const qs = s.topics.flatMap(t => t.questions);
+      let sAns = 0, sHits = 0, sValid = 0;
+      qs.forEach(q => {
+        totalQs++;
+        if (state.answers[q.uid]) { sAns++; totalAns++; }
+        if (!q.annulled) { sValid++; totalMax += s.peso; }
+        if (q.annulled || (state.answers[q.uid] && state.answers[q.uid] === q.correct)) {
+          sHits++; totalHits++;
+          if (!q.annulled) totalEarned += s.peso;
+        }
+      });
+      const eqNota = ((sHits / Math.max(1, qs.length)) * (s.peso * 6)).toFixed(1).replace('.', ',');
+      const eqMax = (s.peso * 6).toFixed(1).replace('.', ',');
+      summaryRows += `<tr>
+        <td><strong>${s.icon} ${s.name}</strong> ${s.peso > 1 ? '(Peso 2,5)' : ''}</td>
+        <td>${sAns} / ${qs.length}</td>
+        <td><strong>${sHits}</strong></td>
+        <td>${eqNota} / ${eqMax}</td>
+      </tr>`;
+
+      gridHtml += `<h3 style="margin:14px 0 6px 0;color:#1e3a5f;border-bottom:1px solid #cbd5e1;">${s.icon} ${s.name}</h3>
+      <table class="rep-table"><thead><tr><th>Questão</th><th>Prova</th><th>Cartão-Resposta (Suas Bolinhas)</th><th>Gabarito</th><th>Status</th></tr></thead><tbody>`;
+      qs.forEach(q => {
+        const ch = state.answers[q.uid] || '—';
+        const gab = q.annulled ? 'ANULADA' : q.correct;
+        let st = '⬜ Em branco';
+        if (q.annulled) st = '⚠️ Anulada (+pt)';
+        else if (ch === q.correct) st = '✅ Acertou';
+        else if (ch !== '—') st = '❌ Errou';
+        const bubblesHtml = ['A','B','C','D'].map(l => {
+          const isChosen = (ch === l);
+          const bg = isChosen ? (q.annulled ? '#1d4ed8' : (l === q.correct ? '#15803d' : '#b91c1c')) : '#fff';
+          const fg = isChosen ? '#fff' : '#334155';
+          const bd = (!q.annulled && l === q.correct) ? '2px solid #15803d' : '1.5px solid #64748b';
+          return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:${bd};background:${bg};color:${fg};font-weight:800;font-size:0.75rem;margin-right:4px;">${l}</span>`;
+        }).join('');
+        gridHtml += `<tr>
+          <td><strong>Q${String(q.num).padStart(2,'0')}</strong></td>
+          <td>${q.examTag}</td>
+          <td>${bubblesHtml}</td>
+          <td><strong>${gab}</strong></td>
+          <td>${st}</td>
+        </tr>`;
+      });
+      gridHtml += `</tbody></table>`;
+    });
+
+    const isAll = subs.length > 1;
+    const eqTotal = isAll ? (totalEarned / 4).toFixed(1).replace('.', ',') + ' / 63,0' : ((totalEarned / Math.max(1, totalMax)) * (subs[0].peso * 6)).toFixed(1).replace('.', ',') + ' / ' + (subs[0].peso * 6).toFixed(1).replace('.', ',');
+
+    paper.innerHTML = `
+      <div style="border:2px solid #1e3a5f;border-radius:8px;padding:12px 14px;background:#f0f4f8;margin-bottom:14px;">
+        <h2 style="margin:0;color:#1e3a5f;">📋 CARTÃO-RESPOSTA OFICIAL — PROVÃO CEDERJ 2027.1 (TSC)</h2>
+        <div style="font-size:0.84rem;color:#334e68;margin-top:3px;">Gerado em ${nowStr} • Respondidas: <strong>${totalAns}/${totalQs}</strong> • Acertos: <strong>${totalHits}</strong> • Nota Equivalente: <strong>${eqTotal}</strong></div>
+      </div>
+      <table class="rep-table">
+        <thead><tr><th>Matéria</th><th>Marcadas</th><th>Acertos</th><th>Nota Eq. (1 prova)</th></tr></thead>
+        <tbody>${summaryRows}</tbody>
+      </table>
+      ${gridHtml}
+    `;
+  } else {
+    document.getElementById('reportTitle').textContent = '📘 Gabarito Explicado Completo (🔵 Certa / 🔴 Erradas)';
+    filterBtn.style.display = 'inline-flex';
+    filterBtn.classList.toggle('btn-primary', filterOnlyWrong);
+    filterBtn.textContent = filterOnlyWrong ? '📋 Mostrar Todas' : '❌ Só as que errei';
+
+    let bodyHtml = `
+      <div style="border:2px solid #1e3a5f;border-radius:8px;padding:12px 14px;background:#f0f4f8;margin-bottom:14px;">
+        <h2 style="margin:0;color:#1e3a5f;">📘 GABARITO COMENTADO — PROVÃO CEDERJ 2027.1 (TSC)</h2>
+        <div style="font-size:0.84rem;color:#334e68;margin-top:3px;">Gerado em ${nowStr} • Filtro: <strong>${filterOnlyWrong ? 'Apenas questões erradas' : 'Todas as questões do bloco'}</strong></div>
+      </div>
+    `;
+    let shown = 0;
+    subs.forEach(s => {
+      const qs = s.topics.flatMap(t => t.questions).filter(q => {
+        if (!filterOnlyWrong) return true;
+        return !q.annulled && state.answers[q.uid] && state.answers[q.uid] !== q.correct;
+      });
+      if (!qs.length) return;
+      bodyHtml += `<h3 style="margin:16px 0 8px 0;color:#1e3a5f;border-bottom:2px solid #cbd5e1;padding-bottom:3px;">${s.icon} ${s.name} (${qs.length} questões)</h3>`;
+      qs.forEach(q => {
+        shown++;
+        const ch = state.answers[q.uid];
+        let cls = 'rep-item';
+        let tag = '⬜ Em branco';
+        if (q.annulled) tag = '⚠️ ANULADA';
+        else if (ch === q.correct) { cls += ' rep-ok'; tag = `✅ Você marcou (${ch}) — ACERTOU`; }
+        else if (ch) { cls += ' rep-err'; tag = `❌ Você marcou (${ch}) — Gabarito: (${q.correct})`; }
+        else tag = `📌 Não marcada — Gabarito: (${q.correct})`;
+
+        bodyHtml += `
+          <div class="${cls}">
+            <div style="font-weight:800;color:#1e3a5f;margin-bottom:4px;">
+              Q${String(q.num).padStart(2,'0')} (${q.examTag}) ${q.title ? '— ' + q.title : ''}
+              <span style="float:right;font-size:0.82rem;">${tag}</span>
+            </div>
+            <div style="font-size:0.86rem;color:#334155;margin-bottom:6px;">${q.stemHtml}</div>
+            <div style="background:#f8fafc;padding:7px 9px;border-radius:6px;border:1px solid #e2e8f0;">
+              ${q.explanationHtml}
+            </div>
+          </div>
+        `;
+      });
+    });
+    if (!shown) {
+      bodyHtml += `<p style="text-align:center;padding:30px;color:#475569;">🎉 Nenhuma questão errada encontrada neste bloco! (Ou clique em "Mostrar Todas" para ver o gabarito completo.)</p>`;
+    }
+    paper.innerHTML = bodyHtml;
+  }
+}
+
+document.getElementById('btnPrintOMR').onclick = () => {
+  closeOMR();
+  reportMode = 'omr';
+  renderReport();
+  document.getElementById('reportOverlay').classList.add('open');
+};
+document.getElementById('btnFullExpl').onclick = () => {
+  closeOMR();
+  reportMode = 'explained';
+  filterOnlyWrong = false;
+  renderReport();
+  document.getElementById('reportOverlay').classList.add('open');
+};
+document.getElementById('btnFilterOnlyWrong').onclick = () => {
+  filterOnlyWrong = !filterOnlyWrong;
+  renderReport();
+};
+document.getElementById('btnCloseReport').onclick = () => {
+  document.getElementById('reportOverlay').classList.remove('open');
+};
+document.getElementById('btnTriggerPDF').onclick = () => {
+  document.body.classList.add('printing-report');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-report'), 600);
+};
+
+// Export / Import JSON backup of answers & sketches
+document.getElementById('btnExportJSON').onclick = () => {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    answers: state.answers,
+    struck: state.struck,
+    revealed: state.revealed,
+    flagged: state.flagged,
+    sketches: state.sketches
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'meu-cartao-resposta-cederj.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('💾 Respostas salvas em meu-cartao-resposta-cederj.json!');
+};
+document.getElementById('btnImportJSON').onclick = () => {
+  document.getElementById('fileImportJSON').click();
+};
+document.getElementById('fileImportJSON').onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      if (obj.answers) state.answers = obj.answers;
+      if (obj.struck) state.struck = obj.struck;
+      if (obj.revealed) state.revealed = obj.revealed;
+      if (obj.flagged) state.flagged = obj.flagged;
+      if (obj.sketches) state.sketches = obj.sketches;
+      saveState();
+      renderSubjectBar();
+      renderMain();
+      renderOMR();
+      showToast('📂 Respostas carregadas com sucesso!');
+    } catch(err) {
+      showToast('❌ Arquivo inválido!');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+
+// Init
+applyPrefs();
+renderPomo();
+renderSubjectBar();
+renderMain();
+</script>
+</body>
+</html>
